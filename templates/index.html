@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2f6f3">
+    <title>SudukoLab</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>Suduko<span class="brand-light">Lab</span></span>
+        </a>
+        <div class="topbar-meta">
+          <span class="status-pill" id="status-pill" data-state="ready">Ready</span>
+        </div>
+      </header>
+
+      <main class="workspace" aria-label="Sudoku workspace">
+        <section class="board-column" aria-label="Sudoku board">
+          <div class="board-heading">
+            <h1 class="board-title">Puzzle</h1>
+            <div class="board-meta">
+              <span class="timer-tag" id="timer-tag" hidden>10:00</span>
+              <span class="metrics-tag" id="metrics-tag" hidden></span>
+              <span class="difficulty-tag" id="difficulty-tag">Custom</span>
+            </div>
+          </div>
+
+          <div class="board-frame">
+            <div class="sudoku-grid" id="sudoku-grid" role="group" aria-label="9 by 9 Sudoku grid"></div>
+          </div>
+
+          <div class="board-toolbar" aria-label="Board setup and play controls">
+            <div class="toolbar-group">
+              <select id="difficulty" name="difficulty" aria-label="Puzzle difficulty">
+                <option value="easy">Easy (40)</option>
+                <option value="intermediate">Intermediate (24)</option>
+                <option value="hard">Hard (17)</option>
+              </select>
+              <button class="button button-primary" id="generate-button" type="button">New Puzzle</button>
+              <button class="button button-ghost" id="clear-button" type="button">Clear</button>
+            </div>
+
+            <div class="toolbar-group">
+              <label class="timer-field" for="timer-minutes" title="Game duration in minutes">
+                <span>Min</span>
+                <input class="timer-input" id="timer-minutes" type="number" min="1" max="60" value="10">
+              </label>
+              <button class="button button-play" id="play-button" type="button">Play</button>
+              <button class="button button-ghost" id="stop-button" type="button" hidden>Stop</button>
+              <label class="toggle" title="Toggle game sound effects">
+                <input id="sound-toggle" type="checkbox" checked>
+                <span>Sound</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="board-footnote">
+            <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> navigate</span>
+            <span><kbd>1–9</kbd> fill · <kbd>Backspace</kbd> clear</span>
+          </div>
+        </section>
+
+        <aside class="workbench" aria-label="AI Solver">
+          <div class="workbench-header">
+            <h2 class="workbench-title">AI Solver</h2>
+          </div>
+
+          <div class="solver-controls">
+            <div class="solve-row">
+              <button class="button button-secondary" id="solve-button" type="button">Solve</button>
+              <button class="button button-ghost" id="skip-button" type="button" hidden>Skip</button>
+            </div>
+            <label class="speed-field" for="speed-select">
+              <span>Speed</span>
+              <select id="speed-select" name="speed">
+                <option value="250">Slow (250 ms)</option>
+                <option value="90" selected>Normal (90 ms)</option>
+                <option value="25">Fast (25 ms)</option>
+                <option value="0">Instant</option>
+              </select>
+            </label>
+          </div>
+
+          <p class="feedback" id="feedback" role="status" aria-live="polite">Enter clues or generate a puzzle to start</p>
+
+          <section class="trace-panel" aria-label="Arc consistency and search trace">
+            <div class="trace-header">
+              <span>Solver Steps</span>
+              <div class="trace-meta">
+                <label class="toggle" title="Include AC-3 arcs that made no domain changes">
+                  <input id="noop-toggle" type="checkbox">
+                  <span>No-op</span>
+                </label>
+                <span class="trace-count" id="trace-count">0 steps</span>
+              </div>
+            </div>
+            <ol class="trace-log" id="trace-log">
+              <li class="trace-empty">Run the solver to inspect AC-3 reductions and assignments</li>
+            </ol>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>
